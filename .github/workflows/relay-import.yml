@@ -19,8 +19,12 @@ jobs:
       - name: Install dependencies
         run: python3 -m pip install beautifulsoup4 lxml Pillow
       - name: Import latest sent weekly issue
-        if: ${{ secrets.RELAY_API_KEY != '' }}
-        run: python3 tools/import_relay.py --latest
+        run: |
+          if [ -z "$RELAY_API_KEY" ]; then
+            echo "RELAY_API_KEY is not configured; skipping the Relay import."
+            exit 0
+          fi
+          python3 tools/import_relay.py --latest
         env:
           RELAY_URL: https://relay.datatalks.club
           RELAY_API_KEY: ${{ secrets.RELAY_API_KEY }}
