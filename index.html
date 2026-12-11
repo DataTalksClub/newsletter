@@ -1,0 +1,19 @@
+---
+layout: default
+title: "DataTalks.Club Weekly: past issues"
+description: "Archive of all DataTalks.Club Weekly newsletter issues."
+---
+<main class="nla-wrap"><h1>Past issues</h1>
+<p class="lead">Every issue of {{ site.title }}, the newsletter of the DataTalks.Club community. {{ site.issues | size }} issues, newest first. <a href="https://datatalks.club">Subscribe at datatalks.club</a>.</p>
+<input id="q" type="search" placeholder="Filter by title, number or year" aria-label="Filter issues">
+{% assign sorted = site.issues | reverse %}
+{% assign by_year = sorted | group_by_exp: 'i', "i.date | date: '%Y'" %}
+{% for g in by_year %}<h2 data-year="{{ g.name }}">{{ g.name }}</h2><ul class="list">
+{% for i in g.items %}<li><time datetime="{{ i.date | date: '%Y-%m-%d' }}">{{ i.date | date: '%m-%d' }}</time><a href="{{ i.url | relative_url }}">{% if i.number %}<span class="num">#{{ i.number }}</span>{% endif %}{{ i.title | escape }}</a></li>
+{% endfor %}</ul>
+{% endfor %}</main>
+<script>
+var q=document.getElementById('q');if(q){q.addEventListener('input',function(){var v=q.value.toLowerCase();
+document.querySelectorAll('ul.list li').forEach(function(li){li.hidden=v&&li.textContent.toLowerCase().indexOf(v)<0});
+document.querySelectorAll('h2[data-year]').forEach(function(h){var ul=h.nextElementSibling;h.hidden=!ul.querySelector('li:not([hidden])')})})}
+</script>

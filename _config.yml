@@ -1,0 +1,20 @@
+title: DataTalks.Club Weekly
+description: Archive of all DataTalks.Club Weekly newsletter issues.
+url: https://datatalksclub.github.io/newsletter
+baseurl: /newsletter
+permalink: pretty
+collections:
+  issues:
+    output: true
+    permalink: /issues/:name/
+    sort_by: sort_key
+exclude:
+  - README.md
+  - COVERAGE.md
+  - tools/
+  - raw/
+  - .github/
+  - .git/
+  - "*.py"
+  - "*.gemspec"
+  - Gemfile

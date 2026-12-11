@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }}{% unless page.title contains site.title %} | {{ site.title | escape }}{% endunless %}</title>
+{% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f5eff'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='sans-serif'%3ED%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff;--fg:#1d2330;--muted:#677084;--line:#e3e6ec;--accent:#1f5eff;--chip:#eef2ff}
+@media (prefers-color-scheme:dark){:root{--bg:#14171f;--fg:#e8eaf0;--muted:#98a0b3;--line:#2a2f3c;--accent:#7ea2ff;--chip:#222a40}}
+*{box-sizing:border-box}
+body.nla{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.nla a{color:var(--accent)}
+.nla-wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.nla-top{border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:24px}
+.nla-top .nla-wrap{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.nla-top a.brand{font-weight:700;color:var(--fg);text-decoration:none}
+.nla-top span{color:var(--muted);font-size:14px}
+.nla h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+.nla p.lead{color:var(--muted);margin:0 0 20px}
+.nla input[type=search]{width:100%;padding:10px 12px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);margin-bottom:8px}
+.nla h2{font-size:18px;margin:28px 0 6px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:4px}
+.nla ul.list{list-style:none;margin:0;padding:0}
+.nla ul.list li{display:flex;gap:12px;align-items:baseline;padding:7px 0}
+.nla ul.list time{flex:0 0 5.4em;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.nla ul.list a{text-decoration:none;color:var(--fg)}
+.nla ul.list a:hover{color:var(--accent)}
+.nla .num{background:var(--chip);color:var(--accent);border-radius:6px;padding:0 6px;font-size:13px;margin-right:6px;white-space:nowrap}
+.nla-meta{color:var(--muted);font-size:14px;margin-bottom:14px}
+.nla-pager{display:flex;justify-content:space-between;gap:12px;padding:20px 0 40px;font-size:15px}
+.nla-pager a{max-width:48%}
+.nla-foot{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--muted);font-size:14px}
+.nla-issue{background:#fff;color:#222;overflow-x:hidden}
+.nla-issue img{max-width:100%!important;height:auto}
+.nla-issue table,.nla-issue td{max-width:100%}
+.nla-issue table[width],.nla-issue .templateContainer{width:100%!important;max-width:640px!important}
+.nla-issue pre{white-space:pre-wrap}
+.nla-issue td,.nla-issue th{box-sizing:border-box}
+.nla-issue #bodyTable,.nla-issue .templateContainer{table-layout:fixed}
+.nla-issue img{height:auto!important}
+.nla-issue .mcnTextContentContainer,.nla-issue .mcnTextBlock{min-width:0!important}
+@media (max-width:480px){.nla h1{font-size:23px}.nla ul.list li{flex-direction:column;gap:0}}
+</style>
+</head>
+<body class="nla"><div class="nla-top"><div class="nla-wrap"><a class="brand" href="{{ '/' | relative_url }}">{{ site.title }} archive</a><span><a href="https://datatalks.club">datatalks.club</a></span></div></div>
+{{ content }}</body></html>

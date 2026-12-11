@@ -1,0 +1,6 @@
+---
+layout: default
+---
+<div class="nla-wrap"><div class="nla-meta">{% if page.number %}<span class="num">#{{ page.number }}</span>{% endif %}{{ page.date | date: '%Y-%m-%d' }}</div></div>
+<div class="nla-issue">{{ content }}</div>
+<div class="nla-wrap"><div class="nla-pager"><div>{% if page.previous %}<a href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title | escape }}</a>{% endif %}</div><div style="text-align:right">{% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }} &rarr;</a>{% endif %}</div></div><div class="nla-foot">This is an archived copy of an email sent on {{ page.date | date: '%Y-%m-%d' }}. <a href="{{ '/' | relative_url }}">All issues</a></div></div>

@@ -1,0 +1,37 @@
+name: Import latest Relay issue
+# Pulls the newest sent DataTalks.Club Weekly issue from Relay and archives it.
+# Runs every Tuesday (the day after the Monday send) and on demand.
+# Needs a Relay admin API key in the RELAY_API_KEY repository secret.
+on:
+  schedule:
+    - cron: "30 8 * * 2"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python3 -m pip install beautifulsoup4 lxml Pillow
+      - name: Import latest sent weekly issue
+        if: ${{ secrets.RELAY_API_KEY != '' }}
+        run: python3 tools/import_relay.py --latest
+        env:
+          RELAY_URL: https://relay.datatalks.club
+          RELAY_API_KEY: ${{ secrets.RELAY_API_KEY }}
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add _issues images COVERAGE.md
+          if git diff --cached --quiet; then
+            echo "nothing new to archive"
+          else
+            git commit -m "Add latest Relay issue to the archive"
+            git push
+          fi

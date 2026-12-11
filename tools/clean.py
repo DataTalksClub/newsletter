@@ -28,11 +28,11 @@ HIDDEN_STYLE = re.compile(r"display:\s*none|max-height:\s*0", re.I)
 
 
 def fetch_image(url):
-    """Download an image once into images/ (content-addressed); return its site path."""
+    """Download an image once into images/ (content-addressed); return its page-relative path."""
     url = url.replace("&amp;", "&")
     key = hashlib.sha1(url.encode()).hexdigest()[:16]
     for existing in IMAGES.glob(key + ".*"):
-        return "/images/" + existing.name
+        return "../../images/" + existing.name
     req = urllib.request.Request(url, headers={"User-Agent": "newsletter-archive/1.0"})
     for attempt in range(3):
         try:
@@ -52,7 +52,7 @@ def fetch_image(url):
     path = IMAGES / f"{key}.{ext}"
     path.write_bytes(data)
     optimize(path)
-    return f"/images/{key}.{ext}"
+    return f"../../images/{key}.{ext}"
 
 
 MAX_WIDTH = 1200  # emails render at ~600px; 2x covers retina screens

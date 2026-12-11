@@ -2,8 +2,8 @@
 
 Every campaign sent to the DataTalks list is archived. Weekly issues are `weekly-N`; resends/corrections of a number get a `-b` suffix; stand-alones and course emails are `YYYY-MM-DD-title`.
 
-- Numbered weekly issues archived: 300 of 1..301 sent (+ #302..#332 not yet sent)
-- Other DataTalks-list campaigns archived (stand-alones, course emails, resends): 88
+- Numbered weekly issues archived: 305 of 1..306 sent (+ #307..#332 not yet sent)
+- Other DataTalks-list campaigns archived (stand-alones, course emails, resends): 89
 - Missing numbers 1..301: [205]
 - Not archived on purpose: 12 campaigns to other audiences (AI BootCamp free email course: 8, Machine Learning Bookcamp: 4).
 - Mailchimp web pages `weekly-N` returned 404 for 147, 149, 154, 156, 184, 185, 187-193, 195, 196, 274, 280; these are archived from the API (their public URLs use odd slugs, listed below). `weekly-215` on the web is a copy of #211; #215 is `weekly-215-1`.
@@ -312,34 +312,34 @@ Every campaign sent to the DataTalks list is archived. Weekly issues are `weekly
 | 299 | 2026-10-19 | https://mailchi.mp/datatalks.club/weekly-299 | yes |
 | 300 | 2026-10-26 | https://mailchi.mp/datatalks.club/weekly-300 | yes |
 | 301 | 2026-11-02 | https://mailchi.mp/datatalks.club/weekly-301 | yes |
-| 302 | | none | **no**: not yet sent (Relay era, added after send) |
-| 303 | | none | **no**: not yet sent (Relay era, added after send) |
-| 304 | | none | **no**: not yet sent (Relay era, added after send) |
-| 305 | | none | **no**: not yet sent (Relay era, added after send) |
-| 306 | | none | **no**: not yet sent (Relay era, added after send) |
-| 307 | | none | **no**: not yet sent (Relay era, added after send) |
-| 308 | | none | **no**: not yet sent (Relay era, added after send) |
-| 309 | | none | **no**: not yet sent (Relay era, added after send) |
-| 310 | | none | **no**: not yet sent (Relay era, added after send) |
-| 311 | | none | **no**: not yet sent (Relay era, added after send) |
-| 312 | | none | **no**: not yet sent (Relay era, added after send) |
-| 313 | | none | **no**: not yet sent (Relay era, added after send) |
-| 314 | | none | **no**: not yet sent (Relay era, added after send) |
-| 315 | | none | **no**: not yet sent (Relay era, added after send) |
-| 316 | | none | **no**: not yet sent (Relay era, added after send) |
-| 317 | | none | **no**: not yet sent (Relay era, added after send) |
-| 318 | | none | **no**: not yet sent (Relay era, added after send) |
-| 319 | | none | **no**: not yet sent (Relay era, added after send) |
-| 320 | | none | **no**: not yet sent (Relay era, added after send) |
-| 321 | | none | **no**: not yet sent (Relay era, added after send) |
-| 322 | | none | **no**: not yet sent (Relay era, added after send) |
-| 323 | | none | **no**: not yet sent (Relay era, added after send) |
-| 324 | | none | **no**: not yet sent (Relay era, added after send) |
-| 325 | | none | **no**: not yet sent (Relay era, added after send) |
-| 326 | | none | **no**: not yet sent (Relay era, added after send) |
-| 327 | | none | **no**: not yet sent (Relay era, added after send) |
-| 328 | | none | **no**: not yet sent (Relay era, added after send) |
-| 329 | | none | **no**: not yet sent (Relay era, added after send) |
-| 330 | | none | **no**: not yet sent (Relay era, added after send) |
-| 331 | | none | **no**: not yet sent (Relay era, added after send) |
-| 332 | | none | **no**: not yet sent (Relay era, added after send) |
+| 302 | 2026-11-09 | Relay campaign 5 | yes |
+| 303 | 2026-11-16 | Relay campaign 255 | yes |
+| 304 | 2026-11-23 | Relay campaign 318 | yes |
+| 305 | 2026-12-01 | Relay campaign 334 | yes |
+| 306 | 2026-12-07 | Relay campaign 352 | yes |
+| 307 | | none | **no**: not yet sent |
+| 308 | | none | **no**: not yet sent |
+| 309 | | none | **no**: not yet sent |
+| 310 | | none | **no**: not yet sent |
+| 311 | | none | **no**: not yet sent |
+| 312 | | none | **no**: not yet sent |
+| 313 | | none | **no**: not yet sent |
+| 314 | | none | **no**: not yet sent |
+| 315 | | none | **no**: not yet sent |
+| 316 | | none | **no**: not yet sent |
+| 317 | | none | **no**: not yet sent |
+| 318 | | none | **no**: not yet sent |
+| 319 | | none | **no**: not yet sent |
+| 320 | | none | **no**: not yet sent |
+| 321 | | none | **no**: not yet sent |
+| 322 | | none | **no**: not yet sent |
+| 323 | | none | **no**: not yet sent |
+| 324 | | none | **no**: not yet sent |
+| 325 | | none | **no**: not yet sent |
+| 326 | | none | **no**: not yet sent |
+| 327 | | none | **no**: not yet sent |
+| 328 | | none | **no**: not yet sent |
+| 329 | | none | **no**: not yet sent |
+| 330 | | none | **no**: not yet sent |
+| 331 | | none | **no**: not yet sent |
+| 332 | | none | **no**: not yet sent |

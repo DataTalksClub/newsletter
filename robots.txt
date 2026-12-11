@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://datatalksclub.github.io/newsletter/sitemap.xml
