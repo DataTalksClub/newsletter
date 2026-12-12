@@ -185,6 +185,9 @@ def main():
         if not found:
             ap.error(f"no sent weekly issue found in the {scanned} scanned campaigns")
         c, n, date = max(found, key=lambda t: t[1])
+        if not args.force and (Path("_issues") / f"weekly-{n}.html").exists():
+            print(f"weekly-{n} already archived; nothing new to import")
+            return
         return import_campaign(c, n, date, args)
 
     found, scanned = search_recent(args.url, args.api_key, args.scan, args.number)
