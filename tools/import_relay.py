@@ -15,7 +15,8 @@ Selection:
   --number N      the weekly issue to import (matches ``#N`` in the email)
   --latest        the highest-numbered sent weekly issue found
   --campaign-id C import one campaign by id (with --number N to name it)
-  --scan N        how many of the most recent campaigns to scan (default 200)
+  --scan N        how many of the most recent campaigns to scan (default 1000;
+                  newest-first, stops at the first batch with a match)
 
 Only campaigns sent to the DataTalks list (client 8, audience 1, status sent)
 are considered; ``[TEST]`` subjects and the self-test variants are skipped.
@@ -55,17 +56,53 @@ def campaigns(base, key, limit=100, offset=0):
 
 
 def all_recent(base, key, scan):
-    """Most recent ``scan`` campaigns, newest first (the API lists oldest first)."""
+    """Most recent ``scan`` campaigns, newest first (the API lists oldest first).
+
+    Pages newest-first so a later ``--latest``/``--number`` search can stop
+    early instead of downloading the whole window. Empty test/load-test sends
+    (no ``#N`` header) are skipped by ``pick``, not here.
+    """
     total = campaigns(base, key, limit=1, offset=0).get("total", 0)
-    out, offset = [], max(0, total - scan)
-    while offset < total:
-        page = campaigns(base, key, limit=min(100, total - offset), offset=offset)
+    scan = min(scan, total)
+    out, offset, scanned = [], total, 0
+    while scanned < scan:
+        limit = min(100, scan - scanned)
+        offset -= limit
+        page = campaigns(base, key, limit=limit, offset=offset)
         items = page.get("items", [])
         if not items:
             break
-        out.extend(items)
-        offset += len(items)
-    return list(reversed(out))
+        out.extend(reversed(items))
+        scanned += len(items)
+        if len(items) < limit:
+            break
+    return out
+
+
+def search_recent(base, key, scan, number=None):
+    """Newest-first candidate search; stops at the first batch with a match.
+
+    ``scan`` caps the total rows inspected. Returns ``(candidates, scanned)``
+    where candidates are ``pick`` matches in scan order (newest first).
+    """
+    total = campaigns(base, key, limit=1, offset=0).get("total", 0)
+    scan = min(scan, total)
+    offset, scanned = total, 0
+    while scanned < scan:
+        limit = min(100, scan - scanned)
+        offset -= limit
+        page = campaigns(base, key, limit=limit, offset=offset)
+        items = page.get("items", [])
+        if not items:
+            break
+        scanned += len(items)
+        batch = list(reversed(items))
+        found = pick(batch, number)
+        if found:
+            return found, scanned
+        if len(items) < limit:
+            break
+    return [], scanned
 
 
 def is_candidate(c):
@@ -125,7 +162,8 @@ def main():
     g.add_argument("--number", type=int, help="weekly issue number to import")
     g.add_argument("--latest", action="store_true", help="import the newest sent weekly issue")
     g.add_argument("--campaign-id", type=int, help="import one campaign by id")
-    ap.add_argument("--scan", type=int, default=200)
+    ap.add_argument("--scan", type=int, default=1000,
+                    help="how many of the most recent campaigns to scan (default 1000)")
     ap.add_argument("--date", help="send date override (YYYY-MM-DD) for headerless campaigns")
     ap.add_argument("--title", help="subject override for headerless campaigns")
     ap.add_argument("--url", default=os.environ.get("RELAY_URL", "https://relay.datatalks.club"))
@@ -142,17 +180,16 @@ def main():
             ap.error(f"campaign {args.campaign_id} has no #N date header; pass --date (and --title)")
         return import_campaign(c, number, date, args)
 
-    cands = all_recent(args.url, args.api_key, args.scan)
+    found, scanned = search_recent(args.url, args.api_key, args.scan)
     if args.latest:
-        found = pick(cands)
         if not found:
-            ap.error("no sent weekly issue found in the scanned campaigns")
+            ap.error(f"no sent weekly issue found in the {scanned} scanned campaigns")
         c, n, date = max(found, key=lambda t: t[1])
         return import_campaign(c, n, date, args)
 
-    found = pick(cands, args.number)
+    found, scanned = search_recent(args.url, args.api_key, args.scan, args.number)
     if not found:
-        ap.error(f"no sent campaign found carrying #{args.number}")
+        ap.error(f"no sent campaign found carrying #{args.number} in the {scanned} scanned campaigns")
     c, n, date = found[0]
     return import_campaign(c, n, date, args)
 
