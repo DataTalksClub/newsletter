@@ -73,10 +73,11 @@ python3 tools/add_issue.py --number 307 --date 2026-12-14 \
 `--html` is the HTML as sent (`-` reads stdin). For a stand-alone sponsor email omit `--number`
 (`--kind standalone`). Use `--source <url>` to record an original public URL.
 
-A scheduled workflow (`.github/workflows/relay-import.yml`, Tuesdays 08:30 UTC
-plus manual dispatch) runs the same Relay import and pushes new files to main,
-so the archive usually updates itself; the commands above are for backfills and
-for when the workflow has no key configured. Any push to `main` redeploys the site.
+The Relay import workflow runs on Tuesdays at 08:31 UTC and can also be
+dispatched on `main`. After a successful import it pushes any new files and
+dispatches the existing Pages workflow on `main`. Re-running the import also
+retries publication if the latest issue is already archived. Use the commands
+above for backfills. Regular pushes to `main` also trigger Pages.
 
 ## Publishing and domain
 

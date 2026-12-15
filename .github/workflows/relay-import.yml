@@ -4,31 +4,42 @@ name: Import latest Relay issue
 # Needs a Relay admin API key in the RELAY_API_KEY repository secret.
 on:
   schedule:
-    - cron: "30 8 * * 2"
+    - cron: "31 8 * * 2"
   workflow_dispatch:
-permissions:
-  contents: write
+concurrency:
+  group: relay-import
+  cancel-in-progress: false
 jobs:
   import:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.relay.outputs.ready }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install dependencies
         run: python3 -m pip install beautifulsoup4 lxml Pillow
       - name: Import latest sent weekly issue
+        id: relay
         run: |
           if [ -z "$RELAY_API_KEY" ]; then
             echo "RELAY_API_KEY is not configured; skipping the Relay import."
             exit 0
           fi
           python3 tools/import_relay.py --latest
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
         env:
           RELAY_URL: https://relay.datatalks.club
           RELAY_API_KEY: ${{ secrets.RELAY_API_KEY }}
       - name: Commit and push
+        if: steps.relay.outputs.ready == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -37,5 +48,18 @@ jobs:
             echo "nothing new to archive"
           else
             git commit -m "Add latest Relay issue to the archive"
-            git push
+            git push origin HEAD:main
           fi
+  publish:
+    needs: import
+    if: needs.import.outputs.ready == 'true'
+    permissions:
+      actions: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch Pages on main
+        # A workflow-token push does not trigger Pages. Dispatch also lets a
+        # repeat import publish an issue whose previous deployment failed.
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

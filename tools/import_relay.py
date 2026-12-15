@@ -152,8 +152,8 @@ def import_campaign(c, number, date, args):
     write_issue(slug, title, date, body, number=number, preview=preview, force=args.force)
     print(f"imported Relay campaign {c['id']} as _issues/{slug}.html")
     print(f"COVERAGE row: | {number or ''} | {date} | Relay campaign {c['id']} | yes |")
-    for u in failed:
-        print("warning: image not downloaded:", u, file=sys.stderr)
+    if failed:
+        print(f"warning: {len(failed)} image(s) could not be downloaded", file=sys.stderr)
 
 
 def main():
